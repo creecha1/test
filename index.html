@@ -3,170 +3,223 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Fancy Stopwatch | Uhren & Timer</title>
-    <!-- Google Fonts für ein modernes, "fancy" Gefühl -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+    <title>Advanced Stopwatch | Digital Timing</title>
+    <!-- Futuristische Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500&display=swap" rel="stylesheet">
     
     <style>
         /* ==================================================
            1. GLOBALE STYLES & MODERNES DESIGN (CSS)
            ================================================== */
         :root {
-            --primary-color: #FF5722; /* Ein auffälliges, modernes Orange/Rot */
-            --secondary-color: #2c3e50; /* Dunkles Navy/Grau für Kontrast */
-            --background-color: #1a1a2e; /* Tiefes, dunkles Hintergrundblau */
-            --text-color: #ecf0f1; /* Helles Weiß/Grau */
-            --success-color: #2ecc71; /* Grün für gestartet/fertig */
+            --bg-main: #0e0f1a; /* Tiefes, fast schwarzes Hintergrundblau */
+            --card-bg: rgba(35, 43, 62, 0.7); /* Halbdurchsichtiges Dunkelblau (Glasmorphismus) */
+            --accent-color: #4a90e2; /* Cooles, klares Blau */
+            --secondary-text: #bdc3c7; /* Helles, gedämpftes Grau */
+            --border-glow: rgba(74, 144, 226, 0.5);
+            --danger-color: #e74c3c; /* Rot für Reset */
         }
 
         body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--background-color);
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg-main);
             color: var(--text-color);
             display: flex;
             justify-content: center;
             align-items: center;
             min-height: 100vh;
             margin: 0;
-            overflow: hidden; /* Verhindert Scrollbalken bei Animationen */
+            background-image: linear-gradient(135deg, var(--bg-main) 0%, #171829 100%);
         }
 
         .stopwatch-container {
-            background-color: #2c3e50;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px); /* Der Glasmorphismus-Effekt */
+            border-radius: 20px;
             padding: 40px;
-            border-radius: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px var(--primary-color); /* Fancy Schatten */
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
             text-align: center;
             width: 90%;
-            max-width: 500px;
-            transition: all 0.5s ease-in-out; /* Sanfter Container-Transition */
+            max-width: 650px;
         }
 
         h1 {
             font-family: 'Orbitron', sans-serif;
-            color: var(--primary-color);
-            font-size: 1.8em;
-            margin-bottom: 30px;
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(255, 87, 34, 0.7); /* Leuchtender Glow */
-        }
-
-        /* ==================================================
-           2. STOPER DISPLAY (Fancy Optik)
-           ================================================== */
-        .display {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 3.5em;
-            margin-bottom: 40px;
-            padding: 15px;
-            border: 3px solid var(--primary-color);
-            border-radius: 15px;
-            background-color: #1f2a3a; /* Leichter dunklerer Hintergrund für das Display */
-            text-align: center;
-            /* Grundlegende Animation: Pulsieren oder Leuchten */
-            transition: box-shadow 0.3s ease, border-color 0.3s ease; 
-            box-shadow: 0 0 15px rgba(255, 87, 34, 0.5);
-        }
-
-        /* Animation bei Aktivität: Pulsieren lassen */
-        .display.running {
-            animation: pulse-glow 1.5s infinite alternate;
-        }
-
-        @keyframes pulse-glow {
-            from { box-shadow: 0 0 15px var(--primary-color), 0 0 30px rgba(255, 87, 34, 0.3); }
-            to { box-shadow: 0 0 25px var(--primary-color), 0 0 40px rgba(255, 87, 34, 0.7); }
-        }
-
-        /* ==================================================
-           3. BUTTONS & ANIMATIONEN
-           ================================================== */
-        .controls button {
-            font-family: 'Orbitron', sans-serif;
-            font-size: 1.2em;
-            padding: 12px 25px;
-            margin: 0 10px;
-            border: none;
-            border-radius: 50px; /* Pill-Shape für modernes Gefühl */
-            cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); /* Schnelle, flüssige Übergänge */
-            text-transform: uppercase;
+            color: var(--accent-color);
+            font-size: 1.5em;
+            margin-bottom: 20px;
             letter-spacing: 1px;
         }
 
-        #startStopBtn {
-            background-color: var(--success-color);
-            color: var(--secondary-color);
-            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
-        }
-        
-        /* Animation beim Klick */
-        #startStopBtn:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.6);
+        /* ==================================================
+           2. STOPER DISPLAY (Funktionale und Fancy Optik)
+           ================================================== */
+        .display-wrapper {
+            margin-bottom: 30px;
+            /* Glas-Look für das Display */
+            background-color: rgba(0, 0, 0, 0.3); 
+            border-radius: 15px;
+            padding: 10px 20px;
+            box-shadow: inset 0 0 10px var(--border-glow);
         }
 
-        #resetBtn {
-            background-color: var(--primary-color);
+        .display {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4em;
             color: var(--text-color);
-            box-shadow: 0 5px 15px rgba(255, 87, 34, 0.4);
+            text-align: center;
+            transition: all 0.3s ease;
+            font-weight: 700;
+            letter-spacing: 2px;
         }
-        
-        #resetBtn:hover {
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 8px 20px rgba(255, 87, 34, 0.6);
+
+        /* Animation: Leuchten bei Aktivität */
+        .display.running {
+            color: var(--accent-color);
+            text-shadow: 0 0 15px rgba(74, 144, 226, 0.8);
         }
 
         /* ==================================================
-           4. OPTIMIERUNGEN & MEDIA QUERIES
+           3. CONTROLS & LAP-HISTORY
            ================================================== */
-        @media (max-width: 550px) {
-            .stopwatch-container {
-                padding: 30px 20px;
-            }
-            .display {
-                font-size: 2.5em;
-                margin-bottom: 30px;
-            }
-            .controls button {
-                font-size: 1em;
-                padding: 10px 20px;
-                margin: 10px 5px;
-            }
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .controls button {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1em;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px; 
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        #startStopBtn {
+            background-color: var(--accent-color);
+            color: var(--bg-main);
+        }
+        
+        #startStopBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(74, 144, 226, 0.6);
+        }
+
+        #lapBtn {
+            background-color: #f39c12; /* Orange für Lap-Funktion */
+            color: #1a1a2e;
+            box-shadow: 0 4px 10px rgba(243, 156, 18, 0.4);
+        }
+        
+        #lapBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(243, 156, 18, 0.6);
+        }
+
+        #resetBtn {
+            background-color: var(--danger-color);
+            color: var(--text-color);
+            box-shadow: 0 4px 10px rgba(231, 76, 60, 0.4);
+        }
+        
+        #resetBtn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 18px rgba(231, 76, 60, 0.6);
+        }
+
+        /* ==================================================
+           4. LAP-HISTORY (Die umfangreiche Funktion)
+           ================================================== */
+        .lap-history {
+            text-align: left;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .lap-history h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--secondary-text);
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .lap-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .lap-list li {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            margin-bottom: 8px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9em;
+            border-left: 3px solid var(--accent-color);
+            transition: transform 0.2s ease;
+        }
+
+        /* Animation für neu hinzugefügte Lap-Zeiten */
+        .lap-list li:nth-child(1) {
+            animation: slide-in-up 0.5s ease forwards;
+        }
+
+        @keyframes slide-in-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
-<body>
+<body onload="updateStopwatch()">
 
     <div class="stopwatch-container">
-        <!-- Titel mit fancy Font -->
-        <h1>Stopwatch Digital</h1>
+        <h1>DIGITAL TIMER</h1>
         
-        <!-- Das Anzeige-Display mit coolem Border/Shadow -->
-        <div class="display" id="display">00:00:00.00</div>
-        
-        <!-- Steuerungselemente -->
+        <div class="display-wrapper">
+            <div class="display" id="display">00:00:00.00</div>
+        </div>
+
+        <!-- Hauptsteuerelemente -->
         <div class="controls">
-            <!-- Der Start/Stop Button ist der zentrale, animierte Button -->
             <button id="startStopBtn">START</button>
-            
-            <!-- Der Reset Button -->
+            <button id="lapBtn" disabled>LAP</button>
             <button id="resetBtn">RESET</button>
+        </div>
+
+        <!-- Erweiterte Funktion: LAP-HISTORIE -->
+        <div class="lap-history">
+            <h2>🕑 Lap-Zeiten</h2>
+            <ul class="lap-list" id="lapList">
+                <!-- Lap-Zeiten werden hier dynamisch eingefügt -->
+            </ul>
         </div>
     </div>
 
     <script>
         // ==================================================
-        // 2. JAVASCRIPT LOGIK (Funktionalität)
+        // 2. JAVASCRIPT LOGIK (Erweitert)
         // ==================================================
         const display = document.getElementById('display');
         const startStopBtn = document.getElementById('startStopBtn');
         const resetBtn = document.getElementById('resetBtn');
+        const lapBtn = document.getElementById('lapBtn');
+        const lapList = document.getElementById('lapList');
 
-        let startTime = 0; // Zeitpunkt des Starts
-        let elapsedTime = 0; // Gesamt verstrichene Zeit
-        let timerInterval = null; // Für die kontinuierliche Aktualisierung
+        let startTime = 0; // Startzeit
+        let elapsedTime = 0; // Gesamte vergangene Zeit
+        let timerInterval = null; 
         let isRunning = false;
+        let lapCounter = 0;
+        const lapTimes = []; // Speichert alle Lap-Zeiten
 
         // --- Funktion: Zeit formatieren (HH:MM:SS.ms) ---
         function formatTime(ms) {
@@ -174,12 +227,40 @@
             const hours = Math.floor(totalSeconds / 3600);
             const minutes = Math.floor((totalSeconds % 3600) / 60);
             const seconds = totalSeconds % 60;
-            const milliseconds = Math.floor((ms % 1000) / 10); // Nur die ersten 10ms anzeigen
+            const milliseconds = Math.floor((ms % 1000) / 10); 
 
-            // Fancy Padding (fügt führende Nullen hinzu)
             const pad = (num, size = 2) => String(num).padStart(size, '0');
 
             return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}.${pad(milliseconds, 2)}`;
+        }
+
+        // --- Funktion: Lap-Zeit aufzeichnen ---
+        function recordLap() {
+            if (!isRunning) return;
+
+            lapCounter++;
+            const currentLapTime = elapsedTime;
+
+            // Lap-Zeiteintrag erstellen
+            lapTimes.push(currentLapTime);
+            
+            // UI aktualisieren: neue Liste dynamisch generieren
+            renderLapList();
+        }
+
+        // --- Funktion: Lap-Liste rendern ---
+        function renderLapList() {
+            lapList.innerHTML = ''; // Bestehende Liste leeren
+            
+            // Wir rendern die Lap-Zeiten in umgekehrter Reihenfolge (neueste oben)
+            lapTimes.slice().reverse().forEach((time, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span>Lap ${lapTimes.length - index}:</span> 
+                    <span style="font-weight: bold;">${formatTime(time)}</span>
+                `;
+                lapList.appendChild(li);
+            });
         }
 
         // --- Funktion: Ticker aktualisieren ---
@@ -187,14 +268,14 @@
             const currentTime = Date.now();
             const currentElapsedTime = elapsedTime + (currentTime - startTime);
             
-            // Anzeige aktualisieren
             display.textContent = formatTime(currentElapsedTime);
 
-            // Animation aktivieren, wenn läuft
             if (isRunning) {
                 display.classList.add('running');
+                lapBtn.disabled = false; // Aktiviert Lap-Knopf beim Laufen
             } else {
                 display.classList.remove('running');
+                lapBtn.disabled = true; // Deaktiviert Lap-Knopf beim Stopp
             }
         }
 
@@ -205,40 +286,44 @@
                 clearInterval(timerInterval);
                 isRunning = false;
                 startStopBtn.textContent = 'START';
-                // Zeit stoppen und als aktuelle Dauer speichern
                 elapsedTime = Date.now() - startTime; 
+                startStopBtn.style.backgroundColor = 'var(--danger-color)'; // Visuelle Änderung
+                
             } else {
                 // START
-                startTime = Date.now(); // Neuen Startzeitpunkt setzen
+                startTime = Date.now(); 
                 isRunning = true;
                 startStopBtn.textContent = 'STOP';
-                // Interval alle 10ms laufen lassen für präzise Animationen
+                startStopBtn.style.backgroundColor = 'var(--accent-color)'; // Visuelle Änderung
                 timerInterval = setInterval(updateStopwatch, 10); 
             }
         }
 
         // --- Funktion: Reset ---
         function resetStopwatch() {
-            // Stoppen der laufenden Zeit
             clearInterval(timerInterval);
             isRunning = false;
             
-            // Zurücksetzen der Werte
-            elapsedTime = 0;
             startTime = 0;
+            elapsedTime = 0;
+            lapTimes.length = 0; // Wichtig: Lap-Zeiten komplett löschen
+            lapCounter = 0;
             
-            // UI zurücksetzen
             display.textContent = '00:00:00.00';
             startStopBtn.textContent = 'START';
+            startStopBtn.style.backgroundColor = 'var(--accent-color)';
+            lapBtn.disabled = true;
             display.classList.remove('running');
+            renderLapList(); // Liste leeren
         }
 
         // --- EVENT LISTENER ---
         startStopBtn.addEventListener('click', toggleStopwatch);
         resetBtn.addEventListener('click', resetStopwatch);
+        lapBtn.addEventListener('click', recordLap);
 
-        // Initialisierung (Stellt sicher, dass die Anzeige beim Laden korrekt ist)
+        // Initialisierung
         updateStopwatch(); 
     </script>
-</body>
+</body
 </html>
